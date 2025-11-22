@@ -1,0 +1,39 @@
+Modelo Dimensional Proposto (Star Schema)
+
+Fato: FatoGeracao
+- id_tempo (FK)
+- id_gerador (FK)
+- id_cliente (FK)
+- id_localidade (FK)
+- quantidade_energia_kwh
+- valor_faturado (se aplicável)
+
+Dimensão 1: DimTempo
+- id_tempo (PK)
+- data
+- dia
+- mes
+- ano
+- dia_semana
+- trimestre
+- feriado_flag
+
+Dimensão 2: DimGerador
+- id_gerador (PK)
+- nome_gerador
+- tipo_gerador (solar, eolica, etc - se houver)
+- data_instalacao
+
+Dimensão 3: DimCliente
+- id_cliente (PK)
+- nome_cliente
+- segmento_cliente
+
+Dimensão 4: DimLocalidade
+- id_localidade (PK)
+- cidade
+- estado (UF)
+- regiao
+
+Justificativa:
+Esse modelo facilita a análise histórica e agregada. Por exemplo, para responder "Geração média no PR", bastaria filtrar a DimLocalidade pelo estado 'PR' e fazer a média da medida na FatoGeracao. O uso de chaves substitutas (surrogate keys) nas dimensões e chaves estrangeiras na fato otimiza a performance de joins em grandes volumes de dados.
